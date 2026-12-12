@@ -2,7 +2,7 @@
 
 @font-face {
     font-family: 'CF1';
-    src: url('./fonts/w95f.woff') format('truetype');
+    src: url('./fonts/w95f.woff') format('woff');
     font-weight: normal;
     font-style: normal;
 }
