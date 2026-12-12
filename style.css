@@ -10,7 +10,7 @@
   --red: #ff3158;
   --blue: #28a8ff;
   --pixel: 'Press Start 2P', monospace;
-  --body: 'Rajdhani', sans-serif;
+  --body: 'Press Start 2P', monospace;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
