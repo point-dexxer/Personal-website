@@ -1,5 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap');
 
+@font-face {
+    font-family: 'CF1';
+    src: url('./fonts/w95f.woff') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 :root {
   --bg: #080d1b;
   --surface: #111a31;
@@ -10,7 +17,7 @@
   --red: #ff3158;
   --blue: #28a8ff;
   --pixel: 'Press Start 2P', monospace;
-  --body: 'Press Start 2P', sans-serif;
+  --body: 'CF1', sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
