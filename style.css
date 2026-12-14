@@ -669,7 +669,14 @@ footer,
 }
 
 
-/* Profile photo sizing and responsive centering. */
+/* Profile photo sizing, centering, and breathing room on all screens. */
+.profile-layout {
+  gap: 24px;
+}
+.photo-frame {
+  width: 150px;
+  flex: 0 0 150px;
+}
 .photo-placeholder {
   width: 100%;
   min-height: 0;
@@ -677,8 +684,9 @@ footer,
 }
 .photo-placeholder img {
   display: block;
-  width: min(100%, 116px);
-  max-height: 116px;
+  width: 100%;
+  max-width: 132px;
+  max-height: 132px;
   height: auto;
   object-fit: contain;
   margin: auto;
@@ -687,10 +695,11 @@ footer,
 @media (max-width: 480px) {
   .profile-layout {
     align-items: center;
+    gap: 20px;
   }
   .photo-frame {
-    width: 112px;
-    max-width: 42vw;
+    width: 132px;
+    max-width: 48vw;
     flex: 0 0 auto;
     margin-inline: auto;
   }
