@@ -667,3 +667,40 @@ footer,
   animation-duration: var(--duration);
   animation-delay: var(--delay);
 }
+
+
+/* Profile photo sizing and responsive centering. */
+.photo-placeholder {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+}
+.photo-placeholder img {
+  display: block;
+  width: min(100%, 116px);
+  max-height: 116px;
+  height: auto;
+  object-fit: contain;
+  margin: auto;
+}
+
+@media (max-width: 480px) {
+  .profile-layout {
+    align-items: center;
+  }
+  .photo-frame {
+    width: 112px;
+    max-width: 42vw;
+    flex: 0 0 auto;
+    margin-inline: auto;
+  }
+  .photo-placeholder img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .profile-copy {
+    width: 100%;
+    min-width: 0;
+  }
+}
