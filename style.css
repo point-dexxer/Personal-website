@@ -713,3 +713,21 @@ footer,
     min-width: 0;
   }
 }
+
+
+/* Follow-up fixes: make the profile spacing unmistakable and keep project links magenta. */
+.profile-layout {
+  column-gap: 34px;
+  row-gap: 30px;
+}
+.profile-copy {
+  min-width: 0;
+}
+.project-info .text-link,
+.project-info .text-link span {
+  color: #C83E7B;
+}
+.project-info .text-link:hover,
+.project-info .text-link:hover span {
+  color: #A82D63;
+}
