@@ -713,3 +713,20 @@ footer,
     min-width: 0;
   }
 }
+
+
+/* Clear separation between the profile photo and its text, on every screen. */
+.profile-layout {
+  column-gap: 34px;
+  row-gap: 30px;
+}
+.profile-copy {
+  min-width: 0;
+}
+.project-info .text-link,
+.project-info .text-link span {
+  color: #C83E7B;
+}
+.project-info .text-link:hover {
+  color: #a82d63;
+}
