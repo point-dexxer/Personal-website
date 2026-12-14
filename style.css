@@ -198,7 +198,7 @@ h1 i { color: var(--blue); font-style: normal; animation: blink 1s steps(2,start
 .project-info { position: relative; z-index: 1; }
 .project-info h3 { margin: 0 0 6px; color: var(--white); font-family: var(--pixel); font-size: 10px; line-height: 1.8; }
 .project-info p { margin: 0 0 10px; color: #2F4F3E; line-height: 1.5; }
-.text-link { color: var(--blue); font-family: var(--pixel); font-size: 7px; }
+.text-link { color: var(--red); font-family: var(--pixel); font-size: 7px; }
 .text-link span { color: var(--red); font-size: 12px; }
 .hint { color: #bdc9df; font-size: 7px; line-height: 1.9; }
 .compact { padding: 16px; }
