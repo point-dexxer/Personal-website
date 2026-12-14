@@ -1,2 +1,0 @@
-Add your five artwork files here as globe-1.gif through globe-5.gif.
-Still images (.jpg/.png) also work if you update the src paths in index.html.
