@@ -178,7 +178,11 @@ h1 i { color: var(--blue); font-style: normal; animation: blink 1s steps(2,start
 .module-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--blue); }
 .heading-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
 .module-symbol { color: var(--red); font-size: 14px; }
-.profile-layout { display: flex; gap: 18px; align-items: flex-start; }
+.profile-layout { 
+display: flex;
+gap: 18px;
+align-items: flex-center; 
+}
 .photo-frame { flex: 0 0 132px; padding: 7px; border: 1px solid var(--red); background: rgba(255,49,88,.16); }
 .photo-placeholder { min-height: 135px; display: grid; place-items: center; text-align: center; color: var(--muted); background: repeating-linear-gradient(135deg, rgba(28,42,73,.9) 0 8px, rgba(34,55,91,.9) 8px 16px); font-family: var(--pixel); font-size: 8px; line-height: 2; }
 .frame-label { display: block; padding-top: 7px; color: var(--red); font-size: 6px; }
