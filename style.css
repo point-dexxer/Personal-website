@@ -731,3 +731,24 @@ footer,
 .project-info .text-link:hover span {
   color: #A82D63;
 }
+
+
+/* Globe carousel: consistent 3:4 media panels with a tighter image crop. */
+.art-carousel,
+.art-face {
+  width: 168px;
+  height: 224px;
+}
+.art-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.12);
+  transform-origin: center;
+}
+.face-one { transform: rotateY(0deg) translateZ(116px); }
+.face-two { transform: rotateY(72deg) translateZ(116px); }
+.face-three { transform: rotateY(144deg) translateZ(116px); }
+.face-four { transform: rotateY(216deg) translateZ(116px); }
+.face-five { transform: rotateY(288deg) translateZ(116px); }
