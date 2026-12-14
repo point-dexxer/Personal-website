@@ -336,6 +336,11 @@ body::before { display: none; }
   will-change: transform;
 }
 
+.pfp {
+    width: 150px;
+    height: auto;
+  }
+
 @keyframes orb-float {
   0%, 100% { transform: translateY(-9px); }
   50% { transform: translateY(9px); }
