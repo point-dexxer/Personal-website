@@ -836,3 +836,76 @@ footer,
   .interest-chevron { transition: none; }
   .interest-subcategories { animation: none; }
 }
+
+
+/* Currently Into dropdown: soft floating popover inspired by the supplied reference. */
+.interest-item {
+  position: relative;
+  border: 0;
+  margin: 3px 0;
+}
+.interest-item summary {
+  position: relative;
+  z-index: 1;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(200,62,123,.14);
+  border-radius: 13px;
+  background: rgba(250,248,245,.72);
+  box-shadow: 0 3px 12px rgba(47,79,62,.045);
+  transition: background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+.interest-item summary:hover {
+  background: rgba(248,222,233,.58);
+  border-color: rgba(200,62,123,.34);
+  box-shadow: 0 5px 16px rgba(200,62,123,.10);
+  transform: translateY(-1px);
+}
+.interest-item[open] summary {
+  border-color: rgba(200,62,123,.28);
+  border-radius: 13px 13px 8px 8px;
+  background: linear-gradient(110deg, rgba(248,222,233,.92), rgba(226,216,239,.92));
+}
+.interest-subcategories {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  gap: 7px;
+  margin: -5px 5px 10px;
+  padding: 17px 12px 12px;
+  border: 1px solid rgba(90,83,139,.24);
+  border-top: 0;
+  border-radius: 0 0 17px 17px;
+  background: linear-gradient(145deg, #e9c9dc 0%, #d8cbe5 48%, #9b9ac8 100%);
+  box-shadow: 0 9px 22px rgba(65,65,112,.17), inset 0 1px 0 rgba(255,255,255,.28);
+  color: #39365e;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.35;
+  animation: interest-unfold .24s cubic-bezier(.2,.75,.25,1) both;
+}
+.interest-subcategories:empty {
+  display: none;
+}
+.interest-subcategories > * {
+  display: block;
+  margin: 0;
+  padding: 8px 11px;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 999px;
+  background: rgba(255,255,255,.78);
+  color: #51476e;
+  box-shadow: 0 2px 6px rgba(55,49,94,.08);
+}
+.interest-item[open] .interest-chevron {
+  color: #8d477b;
+}
+@media (max-width: 480px) {
+  .interest-subcategories {
+    margin-inline: 3px;
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interest-item summary { transition: none; }
+}
