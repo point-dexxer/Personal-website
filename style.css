@@ -1292,6 +1292,8 @@ html[data-theme="dark"] .appearance-switch-moon {
 
 /* Midnight Sakura: a separate CSS-only night forest atmosphere. */
 html[data-theme="dark"] .sakura-background {
+  /* Keep the night scene above the body's opaque background layer. */
+  z-index: 0;
   background:
     /* Moon disc and soft lunar halo. */
     radial-gradient(circle at 82% 17%, #fff4dc 0 34px, rgba(255,244,220,.96) 35px, rgba(255,226,210,.16) 36px 39px, transparent 40px),
