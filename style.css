@@ -1407,3 +1407,27 @@ html[data-theme="dark"] .appearance-switch-thumb {
 @media (prefers-reduced-motion: reduce) {
   .appearance-switch-thumb, .appearance-switch-sun, .appearance-switch-moon { transition: none; }
 }
+
+
+/* Fine-line sun and crescent icons, matching the supplied switch reference. */
+.appearance-switch-sun,
+.appearance-switch-moon {
+  display: grid;
+  place-items: center;
+}
+.appearance-switch-sun svg,
+.appearance-switch-moon svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.appearance-switch-moon svg { stroke-width: 1.8; }
+@media (max-width: 560px) {
+  .appearance-switch-sun svg,
+  .appearance-switch-moon svg { width: 25px; height: 25px; }
+}
