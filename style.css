@@ -1367,3 +1367,77 @@ html[data-theme="dark"] .petal {
 html[data-theme="dark"] #game-background {
   opacity: 0;
 }
+
+/* Open-canvas layout: let the sakura scenery remain visible behind the content. */
+.site-shell,
+.content-grid,
+.hero,
+.module,
+.project-card {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.module,
+.project-card {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.hero {
+  border-bottom: 1px solid rgba(255,255,255,.24);
+  box-shadow: none !important;
+}
+.module {
+  padding: 26px 0;
+}
+.project-card {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,.24) !important;
+}
+.project-card + .project-card {
+  margin-top: 0;
+}
+.module-heading,
+.project-info h3,
+.profile-copy h2 {
+  text-shadow: 0 2px 12px rgba(0,0,0,.48);
+}
+.module-heading {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(244,166,193,.32);
+}
+.project-info p,
+.profile-copy p,
+.intro,
+.status-message,
+.hint {
+  text-shadow: 0 1px 8px rgba(0,0,0,.72);
+}
+
+/* Remove the remaining panel treatment from expandable interest rows. */
+.interest-item summary,
+.interest-subcategories,
+.interest-subcategories > * {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.interest-item summary {
+  border: 0 !important;
+  border-bottom: 1px solid rgba(244,166,193,.25) !important;
+  border-radius: 0 !important;
+}
+.interest-subcategories {
+  border-left: 2px solid rgba(244,166,193,.55);
+  border-radius: 0 !important;
+}
+.interest-item[open] summary {
+  color: #FFD6E5 !important;
+  background: transparent !important;
+}
+.interest-item summary:hover {
+  background: rgba(244,166,193,.055) !important;
+}
+
+/* Keep actual media and controls distinct; only the large content panels go away. */
+
