@@ -752,3 +752,87 @@ footer,
 .face-three { transform: rotateY(144deg) translateZ(116px); }
 .face-four { transform: rotateY(216deg) translateZ(116px); }
 .face-five { transform: rotateY(288deg) translateZ(116px); }
+
+
+/* Currently Into: anchored, expandable category rows. */
+.interest-list {
+  display: flex;
+  flex-direction: column;
+}
+.interest-item {
+  border-bottom: 1px solid rgba(100,126,169,.45);
+}
+.interest-item:last-child {
+  border-bottom: 0;
+}
+.interest-item summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 47px;
+  padding: 9px 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--pixel);
+  font-size: 7px;
+  user-select: none;
+}
+.interest-item summary::-webkit-details-marker {
+  display: none;
+}
+.interest-item summary::marker {
+  content: "";
+}
+.interest-item summary:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.interest-name {
+  flex: 1;
+}
+.interest-item summary small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 7px;
+}
+.interest-chevron {
+  display: inline-block;
+  width: 15px;
+  color: var(--red);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1;
+  text-align: center;
+  transition: transform .22s ease;
+}
+.interest-item[open] .interest-chevron {
+  transform: rotate(180deg);
+}
+.interest-subcategories {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 12px 37px;
+  padding: 10px 11px 10px 13px;
+  border-left: 2px solid rgba(200,62,123,.48);
+  background: rgba(142,197,182,.10);
+  color: #52675a;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.4;
+  animation: interest-unfold .2s ease-out both;
+}
+.interest-subcategories:empty {
+  display: none;
+}
+.interest-subcategories > * {
+  margin: 0;
+}
+@keyframes interest-unfold {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interest-chevron { transition: none; }
+  .interest-subcategories { animation: none; }
+}
