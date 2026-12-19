@@ -1288,3 +1288,80 @@ html[data-theme="dark"] .appearance-switch-moon {
 @media (prefers-reduced-motion: reduce) {
   .appearance-switch-thumb { transition: none; }
 }
+
+
+/* Midnight Sakura: a separate CSS-only night forest atmosphere. */
+html[data-theme="dark"] .sakura-background {
+  background:
+    /* Moon disc and soft lunar halo. */
+    radial-gradient(circle at 82% 17%, #fff4dc 0 34px, rgba(255,244,220,.96) 35px, rgba(255,226,210,.16) 36px 39px, transparent 40px),
+    radial-gradient(circle at 82% 17%, rgba(255,220,210,.22) 0 76px, transparent 160px),
+    /* Small stars scattered across the open sky. */
+    radial-gradient(circle at 9% 13%, rgba(255,238,220,.95) 0 1px, transparent 2px),
+    radial-gradient(circle at 18% 27%, rgba(255,238,220,.78) 0 1px, transparent 2px),
+    radial-gradient(circle at 29% 10%, rgba(255,238,220,.85) 0 1px, transparent 2px),
+    radial-gradient(circle at 39% 21%, rgba(255,238,220,.72) 0 1px, transparent 2px),
+    radial-gradient(circle at 52% 12%, rgba(255,238,220,.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 29%, rgba(255,238,220,.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 8%, rgba(255,238,220,.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 91% 36%, rgba(255,238,220,.72) 0 1px, transparent 2px),
+    radial-gradient(circle at 46% 39%, rgba(255,214,229,.62) 0 1px, transparent 2px),
+    radial-gradient(circle at 14% 48%, rgba(255,214,229,.58) 0 1px, transparent 2px),
+    /* Distant forest canopy, layered behind the foreground trees. */
+    radial-gradient(ellipse 15% 23% at 4% 100%, #111a32 0 98%, transparent 100%),
+    radial-gradient(ellipse 17% 27% at 22% 100%, #111a32 0 98%, transparent 100%),
+    radial-gradient(ellipse 18% 25% at 43% 100%, #111a32 0 98%, transparent 100%),
+    radial-gradient(ellipse 16% 28% at 65% 100%, #111a32 0 98%, transparent 100%),
+    radial-gradient(ellipse 19% 25% at 88% 100%, #111a32 0 98%, transparent 100%),
+    linear-gradient(to top, #0b1328 0 8%, transparent 42%),
+    radial-gradient(ellipse at 50% 70%, rgba(49,45,83,.26), transparent 55%),
+    linear-gradient(160deg, #080d20 0%, #111a35 48%, #17172f 100%);
+  background-color: #080d20;
+}
+
+/* Dark bark silhouettes frame the sky instead of the daytime green branches. */
+html[data-theme="dark"] .sakura-branch {
+  opacity: .9;
+  filter: drop-shadow(0 5px 12px rgba(0,0,0,.35));
+}
+html[data-theme="dark"] .branch-left,
+html[data-theme="dark"] .branch-right {
+  background:
+    linear-gradient(32deg, transparent 48.2%, #21182d 48.8% 51%, transparent 51.6%) 0 0 / 100% 100% no-repeat,
+    linear-gradient(12deg, transparent 48.1%, #302039 48.8% 51%, transparent 51.7%) 10% 18% / 78% 48% no-repeat,
+    linear-gradient(145deg, transparent 48.1%, #302039 48.8% 51%, transparent 51.7%) 5% 12% / 78% 58% no-repeat;
+}
+html[data-theme="dark"] .sakura-branch::before,
+html[data-theme="dark"] .sakura-branch::after {
+  border-top-color: #38243d;
+  opacity: .95;
+}
+
+/* Night blossoms glow softly against the indigo canopy. */
+html[data-theme="dark"] .sakura-background::before,
+html[data-theme="dark"] .sakura-background::after {
+  opacity: .92;
+  background:
+    radial-gradient(ellipse at 20% 25%, #f4a6c1 0 4px, transparent 5px),
+    radial-gradient(ellipse at 24% 22%, #ffe0eb 0 5px, transparent 6px),
+    radial-gradient(ellipse at 29% 29%, #d979a5 0 5px, transparent 6px),
+    radial-gradient(ellipse at 34% 20%, #ffd6e5 0 6px, transparent 7px),
+    radial-gradient(ellipse at 39% 28%, #e99ab9 0 5px, transparent 6px),
+    radial-gradient(ellipse at 45% 18%, #ffeaf1 0 5px, transparent 6px),
+    radial-gradient(ellipse at 50% 31%, #f4a6c1 0 6px, transparent 7px),
+    radial-gradient(ellipse at 56% 25%, #ffd6e5 0 5px, transparent 6px),
+    radial-gradient(ellipse at 61% 36%, #d979a5 0 5px, transparent 6px),
+    radial-gradient(ellipse at 33% 43%, #ffd6e5 0 6px, transparent 7px),
+    radial-gradient(ellipse at 43% 47%, #e99ab9 0 5px, transparent 6px),
+    radial-gradient(ellipse at 55% 48%, #ffeaf1 0 5px, transparent 6px);
+  filter: drop-shadow(0 0 5px rgba(244,166,193,.32));
+}
+html[data-theme="dark"] .petal {
+  background: linear-gradient(135deg, #fff0f5, #e98eb3);
+  box-shadow: 0 0 7px rgba(244,166,193,.35);
+}
+
+/* Keep the moon and night sky behind the site content, but above the old canvas. */
+html[data-theme="dark"] #game-background {
+  opacity: 0;
+}
