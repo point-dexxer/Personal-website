@@ -82,6 +82,8 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .brand { letter-spacing: .04em; }
 .brand-mark { color: var(--red); font-size: 15px; margin-right: 8px; }
 .version { color: var(--blue); margin-left: 8px; }
+.system-status { color: var(--muted); font-size: 8px; }
+.live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #65f6b2; box-shadow: 0 0 10px #65f6b2; }
 .hero {
   min-height: 420px; display: grid; grid-template-columns: 1.05fr .95fr;
   align-items: center; gap: 25px; padding: 54px 7% 42px;
@@ -234,6 +236,7 @@ footer a { color: var(--blue); }
 }
 @media (max-width: 480px) {
   .topbar { padding: 13px; font-size: 7px; }
+  .system-status { font-size: 6px; }
   .profile-layout { flex-direction: column; }
   .photo-frame { width: 132px; }
   footer { flex-direction: column; }
@@ -994,7 +997,10 @@ html[data-theme="dark"] .status-message,
 html[data-theme="dark"] .hint,
 html[data-theme="dark"] .art-caption,
 html[data-theme="dark"] .project-number,
-html[data-theme="dark"] html[data-theme="dark"] .profile-copy h2,
+html[data-theme="dark"] .system-status {
+  color: #E2E8F0;
+}
+html[data-theme="dark"] .profile-copy h2,
 html[data-theme="dark"] .project-info h3,
 html[data-theme="dark"] .eyebrow,
 html[data-theme="dark"] .module-heading,
@@ -1107,6 +1113,7 @@ html[data-theme="dark"] .theme-toggle:focus-visible { outline-color: #FFD6E5; }
 @media (max-width: 560px) {
   .topbar { gap: 10px; padding-inline: 14px; }
   .topbar-actions { gap: 8px; }
+  .system-status { display: none; }
   .theme-toggle { padding: 7px 9px; font-size: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1246,188 +1253,4 @@ html[data-theme="dark"] .theme-switch:focus-visible {
   .appearance-switch { flex-basis: 100px; width: 100px; height: 46px; }
   .appearance-switch-thumb { width: 44px; height: 36px; }
   .appearance-switch-sun, .appearance-switch-moon { font-size: 24px; }
-}
-
-
-/* Midnight Sakura forest atmosphere (dark theme only). */
-html[data-theme="dark"] body,
-html[data-theme="dark"] .sakura-background {
-  background: #0D0E1B;
-}
-html[data-theme="dark"] #game-background {
-  background: transparent;
-}
-html[data-theme="dark"] .sakura-background {
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(35,58,77,.20), transparent 62%),
-    linear-gradient(180deg, #0D0E1B 0%, #11182a 58%, #101d2b 100%);
-}
-.night-sky-stars,
-.night-moon { display: none; }
-html[data-theme="dark"] .night-sky-stars {
-  display: block;
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  /* Fixed layered points: no animation, movement, or twinkling. */
-  background-image:
-    radial-gradient(1.3px 1.3px at 6% 12%, rgba(226,232,240,.92) 98%, transparent),
-    radial-gradient(1px 1px at 14% 34%, rgba(255,214,229,.86) 98%, transparent),
-    radial-gradient(1.5px 1.5px at 21% 8%, rgba(226,232,240,.82) 98%, transparent),
-    radial-gradient(1px 1px at 28% 22%, rgba(226,232,240,.72) 98%, transparent),
-    radial-gradient(1.4px 1.4px at 37% 13%, rgba(255,214,229,.82) 98%, transparent),
-    radial-gradient(1px 1px at 44% 31%, rgba(226,232,240,.8) 98%, transparent),
-    radial-gradient(1.5px 1.5px at 52% 9%, rgba(226,232,240,.9) 98%, transparent),
-    radial-gradient(1px 1px at 59% 24%, rgba(255,214,229,.76) 98%, transparent),
-    radial-gradient(1.2px 1.2px at 68% 12%, rgba(226,232,240,.82) 98%, transparent),
-    radial-gradient(1px 1px at 76% 32%, rgba(226,232,240,.75) 98%, transparent),
-    radial-gradient(1.5px 1.5px at 86% 9%, rgba(255,214,229,.86) 98%, transparent),
-    radial-gradient(1px 1px at 94% 24%, rgba(226,232,240,.8) 98%, transparent),
-    radial-gradient(1px 1px at 9% 58%, rgba(226,232,240,.66) 98%, transparent),
-    radial-gradient(1.4px 1.4px at 31% 49%, rgba(255,214,229,.7) 98%, transparent),
-    radial-gradient(1px 1px at 48% 61%, rgba(226,232,240,.7) 98%, transparent),
-    radial-gradient(1.3px 1.3px at 72% 55%, rgba(226,232,240,.72) 98%, transparent),
-    radial-gradient(1px 1px at 91% 67%, rgba(255,214,229,.72) 98%, transparent);
-  background-repeat: no-repeat;
-}
-html[data-theme="dark"] .night-moon {
-  display: block;
-  position: absolute;
-  z-index: 1;
-  top: clamp(62px, 10vh, 118px);
-  right: clamp(42px, 12vw, 190px);
-  width: clamp(54px, 7vw, 86px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #FFD6E5 0%, #F4A6C1 64%, #b9789a 100%);
-  box-shadow: 0 0 22px rgba(244,166,193,.24), 0 0 68px rgba(244,166,193,.12);
-  opacity: .94;
-}
-html[data-theme="dark"] .night-moon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(circle at 68% 28%, rgba(45,38,59,.18) 0 8%, transparent 9%),
-    radial-gradient(circle at 33% 65%, rgba(45,38,59,.15) 0 11%, transparent 12%),
-    radial-gradient(circle at 70% 72%, rgba(45,38,59,.12) 0 5%, transparent 6%);
-}
-html[data-theme="dark"] .sakura-branch {
-  z-index: 2;
-  opacity: .9;
-  filter: drop-shadow(0 5px 10px rgba(0,0,0,.24));
-}
-html[data-theme="dark"] .branch-left,
-html[data-theme="dark"] .branch-right {
-  background:
-    linear-gradient(32deg, transparent 48.7%, #315c65 49.1% 50.1%, transparent 50.5%) 0 0 / 100% 100% no-repeat,
-    linear-gradient(12deg, transparent 48.8%, #3c7880 49.2% 50%, transparent 50.4%) 10% 18% / 78% 48% no-repeat,
-    linear-gradient(145deg, transparent 48.8%, #3c7880 49.2% 50%, transparent 50.4%) 5% 12% / 78% 58% no-repeat;
-}
-html[data-theme="dark"] .sakura-branch::before,
-html[data-theme="dark"] .sakura-branch::after {
-  border-color: #4b8990;
-}
-html[data-theme="dark"] .sakura-background::before,
-html[data-theme="dark"] .sakura-background::after {
-  opacity: .72;
-  filter: drop-shadow(0 2px 7px rgba(120,190,205,.12));
-  background:
-    radial-gradient(ellipse at 20% 25%, #7bb8c5 0 4px, transparent 5px),
-    radial-gradient(ellipse at 24% 22%, #b1dce0 0 5px, transparent 6px),
-    radial-gradient(ellipse at 29% 29%, #6b9fac 0 5px, transparent 6px),
-    radial-gradient(ellipse at 34% 20%, #a5d0d5 0 6px, transparent 7px),
-    radial-gradient(ellipse at 39% 28%, #79b4bf 0 5px, transparent 6px),
-    radial-gradient(ellipse at 45% 18%, #c4e3e5 0 5px, transparent 6px),
-    radial-gradient(ellipse at 50% 31%, #8abdc5 0 6px, transparent 7px),
-    radial-gradient(ellipse at 56% 25%, #a5d0d5 0 5px, transparent 6px),
-    radial-gradient(ellipse at 61% 36%, #6b9fac 0 5px, transparent 6px),
-    radial-gradient(ellipse at 33% 43%, #a5d0d5 0 6px, transparent 7px),
-    radial-gradient(ellipse at 43% 47%, #79b4bf 0 5px, transparent 6px),
-    radial-gradient(ellipse at 55% 48%, #c4e3e5 0 5px, transparent 6px);
-}
-html[data-theme="dark"] .petal {
-  background: linear-gradient(135deg, #b9e2e7, #5f9eaa);
-  box-shadow: 0 1px 5px rgba(132,201,211,.18);
-}
-html[data-theme="dark"] .petal-extra {
-  filter: drop-shadow(0 0 3px rgba(185,226,231,.18));
-}
-@media (max-width: 760px) {
-  html[data-theme="dark"] .night-moon {
-    top: 72px;
-    right: 12%;
-    width: 52px;
-  }
-}
-
-
-/* Restore the actual day/night slide-switch interaction. */
-.appearance-switch {
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-.appearance-switch-thumb {
-  left: auto;
-  right: 4px;
-  transition: right .34s cubic-bezier(.2,.8,.2,1), background .34s ease, box-shadow .34s ease;
-}
-.appearance-switch[aria-checked="true"] .appearance-switch-thumb {
-  right: 56px;
-  background: #F4A6C1;
-  box-shadow: 0 2px 10px rgba(244,166,193,.28);
-}
-.appearance-switch-sun,
-.appearance-switch-moon {
-  transition: color .28s ease, opacity .28s ease, transform .28s ease;
-}
-.appearance-switch-sun { color: #0D0E1B; opacity: 1; }
-.appearance-switch-moon { color: #2D263B; opacity: .58; }
-.appearance-switch[aria-checked="true"] .appearance-switch-moon {
-  color: #0D0E1B;
-  opacity: 1;
-}
-.appearance-switch[aria-checked="true"] .appearance-switch-sun {
-  color: #2D263B;
-  opacity: .58;
-}
-html[data-theme="dark"] .appearance-switch {
-  background: #1A1D36;
-  border-color: rgba(244,166,193,.28);
-}
-html[data-theme="dark"] .appearance-switch-thumb {
-  background: #F4A6C1;
-}
-@media (max-width: 560px) {
-  .appearance-switch[aria-checked="true"] .appearance-switch-thumb { right: 52px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .appearance-switch-thumb, .appearance-switch-sun, .appearance-switch-moon { transition: none; }
-}
-
-
-/* Fine-line sun and crescent icons, matching the supplied switch reference. */
-.appearance-switch-sun,
-.appearance-switch-moon {
-  display: grid;
-  place-items: center;
-}
-.appearance-switch-sun svg,
-.appearance-switch-moon svg {
-  display: block;
-  width: 27px;
-  height: 27px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.appearance-switch-moon svg { stroke-width: 1.8; }
-@media (max-width: 560px) {
-  .appearance-switch-sun svg,
-  .appearance-switch-moon svg { width: 25px; height: 25px; }
 }
