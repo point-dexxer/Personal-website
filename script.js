@@ -204,3 +204,32 @@ if (yearNode) yearNode.textContent = new Date().getFullYear();
 document.querySelectorAll(".art-face img").forEach((img) => {
   img.addEventListener("error", () => { img.style.display = "none"; });
 });
+
+
+// Accessible, persistent day/night theme switch.
+(() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector(".appearance-switch");
+  if (!toggle) return;
+
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    toggle.setAttribute("aria-checked", String(dark));
+    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  let savedTheme = "light";
+  try {
+    savedTheme = localStorage.getItem("dexx-theme") || "light";
+  } catch (_) {}
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+  toggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+      localStorage.setItem("dexx-theme", next);
+    } catch (_) {}
+  });
+})();
