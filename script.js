@@ -205,21 +205,19 @@ document.querySelectorAll(".art-face img").forEach((img) => {
   img.addEventListener("error", () => { img.style.display = "none"; });
 });
 
-// Persistent light/dark theme switcher.
+// Persistent light/dark theme sliding switch.
 (() => {
   const root = document.documentElement;
-  const toggle = document.querySelector(".theme-toggle");
+  const toggle = document.querySelector(".theme-switch");
   if (!toggle) return;
 
-  const icon = toggle.querySelector(".theme-toggle-icon");
-  const label = toggle.querySelector(".theme-toggle-label");
+  const label = toggle.querySelector(".theme-switch-label");
 
   function applyTheme(theme) {
     const dark = theme === "dark";
     root.dataset.theme = dark ? "dark" : "light";
-    toggle.setAttribute("aria-pressed", String(dark));
+    toggle.setAttribute("aria-checked", String(dark));
     toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    icon.textContent = dark ? "☀" : "☾";
     label.textContent = dark ? "LIGHT MODE" : "DARK MODE";
   }
 
