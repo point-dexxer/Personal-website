@@ -1254,3 +1254,37 @@ html[data-theme="dark"] .theme-switch:focus-visible {
   .appearance-switch-thumb { width: 44px; height: 36px; }
   .appearance-switch-sun, .appearance-switch-moon { font-size: 24px; }
 }
+
+
+/* Functional state for the PR #10 appearance switch. */
+.appearance-switch {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.appearance-switch-thumb {
+  transition: transform .28s ease;
+}
+html[data-theme="dark"] .appearance-switch-thumb {
+  transform: translateX(54px);
+}
+html[data-theme="dark"] .appearance-switch-sun {
+  color: #2D263B;
+  opacity: .58;
+}
+html[data-theme="dark"] .appearance-switch-moon {
+  color: #0D0E1B;
+  opacity: 1;
+}
+.appearance-switch:focus-visible {
+  outline: 3px solid #C83E7B;
+  outline-offset: 4px;
+}
+@media (max-width: 560px) {
+  html[data-theme="dark"] .appearance-switch-thumb {
+    transform: translateX(48px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .appearance-switch-thumb { transition: none; }
+}
