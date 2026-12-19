@@ -204,30 +204,3 @@ if (yearNode) yearNode.textContent = new Date().getFullYear();
 document.querySelectorAll(".art-face img").forEach((img) => {
   img.addEventListener("error", () => { img.style.display = "none"; });
 });
-
-// Persistent light/dark theme sliding switch.
-(() => {
-  const root = document.documentElement;
-  const toggle = document.querySelector(".theme-switch");
-  if (!toggle) return;
-
-  const label = toggle.querySelector(".theme-switch-label");
-
-  function applyTheme(theme) {
-    const dark = theme === "dark";
-    root.dataset.theme = dark ? "dark" : "light";
-    toggle.setAttribute("aria-checked", String(dark));
-    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    label.textContent = dark ? "LIGHT MODE" : "DARK MODE";
-  }
-
-  let savedTheme = "light";
-  try { savedTheme = localStorage.getItem("dexx-theme") || "light"; } catch (_) {}
-  applyTheme(savedTheme === "dark" ? "dark" : "light");
-
-  toggle.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { localStorage.setItem("dexx-theme", next); } catch (_) {}
-  });
-})();
