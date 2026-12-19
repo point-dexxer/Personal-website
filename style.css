@@ -1203,3 +1203,54 @@ html[data-theme="dark"] .theme-switch:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .theme-switch, .theme-switch-thumb { transition: none; }
 }
+
+
+/* Visual-only theme switch preview, styled with the Midnight Sakura palette. */
+.appearance-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  flex: 0 0 112px;
+  width: 112px;
+  height: 50px;
+  padding: 4px;
+  border: 1px solid rgba(45,38,59,.08);
+  border-radius: 999px;
+  background: #E2E8F0;
+  box-shadow: inset 0 2px 6px rgba(13,14,27,.08), 0 4px 14px rgba(45,38,59,.10);
+  color: #0D0E1B;
+  cursor: default;
+  overflow: hidden;
+}
+.appearance-switch-thumb {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  left: 4px;
+  width: 50px;
+  height: 40px;
+  border-radius: 999px;
+  background: #F4A6C1;
+  box-shadow: 0 2px 8px rgba(45,38,59,.16);
+}
+.appearance-switch-sun,
+.appearance-switch-moon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--body);
+  font-size: 27px;
+  line-height: 1;
+}
+.appearance-switch-sun { color: #0D0E1B; }
+.appearance-switch-moon { color: #2D263B; opacity: .58; }
+@media (max-width: 560px) {
+  .appearance-switch { flex-basis: 100px; width: 100px; height: 46px; }
+  .appearance-switch-thumb { width: 44px; height: 36px; }
+  .appearance-switch-sun, .appearance-switch-moon { font-size: 24px; }
+}
